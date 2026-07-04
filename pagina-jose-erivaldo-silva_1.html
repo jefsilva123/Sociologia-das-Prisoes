@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>José Erivaldo Ferreira Silva — Dossiê Acadêmico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #e7e2d6;
+    --paper-2: #ddd7c8;
+    --ink: #24211d;
+    --graphite: #55514a;
+    --oxblood: #7a2e28;
+    --steel: #3c4b54;
+    --line: #c3bba7;
+    --line-strong: #a89f88;
+    --max: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Serif', serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--steel);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--oxblood); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- CAPA / HEADER ---------- */
+  header.capa{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:64px 28px 40px;
+    position:relative;
+  }
+  .protocolo{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--graphite);
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+    margin-bottom:36px;
+  }
+  .nome-bloco{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  h1{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(32px, 5vw, 52px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .cargo{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--graphite);
+    letter-spacing:0.02em;
+  }
+  .cargo span{color:var(--oxblood);}
+
+  /* stamp / signature element */
+  .selo{
+    flex-shrink:0;
+    border:1.5px solid var(--oxblood);
+    padding:10px 14px;
+    transform:rotate(-3deg);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--oxblood);
+    text-align:center;
+    position:relative;
+    opacity:0.92;
+  }
+  .selo::before, .selo::after{
+    content:"";
+    position:absolute;
+    left:4px; right:4px;
+    height:1px;
+    background:var(--oxblood);
+    opacity:0.5;
+  }
+  .selo::before{top:3px;}
+  .selo::after{bottom:3px;}
+  .selo b{display:block; font-size:12px; margin:3px 0;}
+
+  .abertura{
+    margin-top:34px;
+    font-size:19px;
+    color:var(--ink);
+    max-width:62ch;
+  }
+  .abertura em{font-style:italic; color:var(--oxblood);}
+
+  /* ---------- DOSSIÊ BODY: numbered docket layout ---------- */
+  main{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px 80px;
+  }
+  .verbete{
+    display:grid;
+    grid-template-columns:76px 1fr;
+    gap:0 28px;
+    border-top:1px solid var(--line);
+    padding:38px 0;
+  }
+  .verbete:last-child{border-bottom:1px solid var(--line);}
+  .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--line-strong);
+    padding-top:4px;
+  }
+  .num b{display:block; font-size:22px; color:var(--graphite); font-weight:500;}
+  .verbete h2{
+    font-family:'Source Serif 4', serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 16px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .verbete p{margin:0 0 14px; max-width:66ch; color:var(--ink);}
+  .verbete p.sub{color:var(--graphite); font-size:15px;}
+
+  .fita{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--steel);
+    border:1px solid var(--line-strong);
+    padding:3px 8px;
+    margin:0 8px 8px 0;
+  }
+
+  ul.lista{list-style:none; margin:0; padding:0;}
+  ul.lista li{
+    padding:12px 0;
+    border-top:1px dashed var(--line);
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    flex-wrap:wrap;
+  }
+  ul.lista li:first-child{border-top:none;}
+  ul.lista li .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--graphite);
+    white-space:nowrap;
+    min-width:88px;
+  }
+  ul.lista li .desc{flex:1; min-width:220px;}
+  ul.lista li .desc strong{font-weight:600; color:var(--ink);}
+  ul.lista li .desc .journal{color:var(--oxblood); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+
+  .conceitos{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:6px;
+  }
+  .conceito{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background:var(--paper-2);
+    border:1px solid var(--line-strong);
+    padding:5px 10px;
+    color:var(--ink);
+  }
+  .conceito em{color:var(--oxblood); font-style:normal;}
+
+  .registros{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:4px;
+  }
+  .registro{
+    background:var(--paper);
+    padding:16px 18px;
+  }
+  .registro .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--graphite);
+    display:block;
+    margin-bottom:6px;
+  }
+  .registro .v{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    color:var(--ink);
+    word-break:break-word;
+  }
+  .registro a{text-decoration:none; border-bottom:1px solid var(--line-strong);}
+  .registro a:hover{border-bottom-color:var(--oxblood); color:var(--oxblood);}
+
+  footer{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px 60px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--graphite);
+    letter-spacing:0.04em;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+
+  /* reveal on scroll */
+  .verbete{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .verbete.visivel{opacity:1; transform:translateY(0);}
+
+  @media (max-width:640px){
+    .verbete{grid-template-columns:1fr; gap:6px;}
+    .num{display:flex; align-items:baseline; gap:8px; padding-top:0;}
+    .num b{font-size:16px; margin:0;}
+    .nome-bloco{flex-direction:column; align-items:flex-start;}
+    .selo{transform:rotate(-2deg);}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="protocolo">
+    <span>Dossiê · Registro Acadêmico</span>
+    <span>ORCID 0009-0004-1589-9888</span>
+  </div>
+  <div class="nome-bloco">
+    <div>
+      <h1>José Erivaldo<br>Ferreira Silva</h1>
+      <div class="cargo">Policial Penal <span>·</span> SAP&#8209;SP <span>·</span> 24 anos de atuação</div>
+    </div>
+    <div class="selo">Autoetnografia<b>Pesquisa Ativa</b>Sistema Prisional</div>
+  </div>
+  <p class="abertura">Sociologia institucional feita de dentro. Vinte e quatro anos de acesso etnográfico ao sistema prisional paulista convertidos em <em>método</em>, não em anedota. Este dossiê reúne o que está em curso.</p>
+</header>
+
+<main>
+
+  <section class="verbete" id="identificacao">
+    <div class="num"><b>01</b>Identificação</div>
+    <div>
+      <h2>Quem apura este processo</h2>
+      <p>Policial penal na Secretaria da Administração Penitenciária do Estado de São Paulo, lotado no CDP I de Guarulhos. Instrutor na Escola de Administração Penitenciária (EAP). Cursando especialização em Gestão de Política Penal na UFSCar.</p>
+      <p class="sub">Participou da desativação do Complexo do Carandiru, em 2002. A posicionalidade de pesquisador-praticante é tratada aqui não como limitação a ser confessada, mas como vantagem epistêmica a ser justificada.</p>
+    </div>
+  </section>
+
+  <section class="verbete" id="atuacao">
+    <div class="num"><b>02</b>Atuação</div>
+    <div>
+      <h2>Campo de trabalho</h2>
+      <p>A prática profissional é o dado bruto. A teoria vem depois, para dar forma ao que 24 anos de piso institucional já mostraram: um Estado que governa tanto por ação quanto por omissão e delegação.</p>
+      <div class="conceitos">
+        <span class="fita">SAP-SP</span>
+        <span class="fita">CDP I Guarulhos</span>
+        <span class="fita">EAP · Instrutor</span>
+        <span class="fita">UFSCar · Gestão de Política Penal</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="verbete" id="pesquisa">
+    <div class="num"><b>03</b>Linhas de Pesquisa</div>
+    <div>
+      <h2>O que está sendo apurado</h2>
+      <ul class="lista">
+        <li>
+          <span class="tag">tipologia</span>
+          <span class="desc"><strong>Pertencimento extramuros ao PCC</strong> — uma tipologia teórica ancorada em condições de pertencimento autêntico, forjadas na experiência vivida do cárcere. Em diálogo crítico com a moldura securitizante da OFAC, que descreve o PCC como organização criminosa transnacional verticalizada. A crítica usa a colonialidade do poder, de Quijano, e 24 anos de acesso etnográfico como contraponto.</span>
+        </li>
+        <li>
+          <span class="tag">autoetnografia</span>
+          <span class="desc"><strong>O egresso crimmigrante</strong> — estrangeiros liberados do sistema prisional brasileiro que caem em um vazio institucional. O silêncio do Plano Pena Justa sobre estrangeiros é o achado analítico central.</span>
+        </li>
+        <li>
+          <span class="tag">encomenda</span>
+          <span class="desc"><strong>Trabalho para a Profa. Valdirene Daufemback</strong> (UFSCar) — em diálogo com <em>Para Além da Prisão</em> e o Plano Pena Justa.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="verbete" id="ensaios">
+    <div class="num"><b>04</b>Ensaios em Curso</div>
+    <div>
+      <h2>Livro de ensaios sobre o sistema prisional paulista</h2>
+      <p class="sub">Vinhetas autoetnográficas com necropolítica (Mbembe), governamentalidade (Foucault) e instituições totais (Goffman) como espinha dorsal teórica.</p>
+      <ul class="lista">
+        <li><span class="tag">ensaio</span><span class="desc">Escolta hospitalar</span></li>
+        <li><span class="tag">ensaio</span><span class="desc">A cozinha carcerária como forja coletiva de lideranças facionais</span></li>
+        <li><span class="tag">ensaio</span><span class="desc">O Estado fantasma — hauntologia (Avery Gordon) aplicada ao vácuo deixado quando redes de governança do PCC são desmontadas</span></li>
+        <li><span class="tag">ensaio</span><span class="desc">Pobreza generalizada — Ensaio V</span></li>
+        <li><span class="tag">ensaio</span><span class="desc">Geopolítica do conhecimento e a formulação dos sujeitos — Quijano, Fanon, Lélia Gonzalez, Mignolo</span></li>
+        <li><span class="tag">ensaio</span><span class="desc">Seletividade racial no cárcere brasileiro — racialização e dados SISDEPEN</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="verbete" id="publicacoes">
+    <div class="num"><b>05</b>Publicações</div>
+    <div>
+      <h2>Submissões e periódicos-alvo</h2>
+      <ul class="lista">
+        <li><span class="tag">submetido</span><span class="desc"><strong>Crimmigração e presos migrantes</strong> — <span class="journal">Revista Áskesis</span>, com preprint em SciELO Preprints</span></li>
+        <li><span class="tag">submetido</span><span class="desc"><strong>Artigo com CRediT, ORCID e disponibilidade de dados</strong> — <span class="journal">FBSP</span></span></li>
+        <li><span class="tag">preprint</span><span class="desc"><strong>Transitoriedade Institucional Permanente</strong> — artigo mais desenvolvido, revisado em mais de 50 versões, SciELO Preprints</span></li>
+        <li><span class="tag">alvo</span><span class="desc">Periódico primário de destino: <span class="journal">Dilemas (UFRJ)</span></span></li>
+      </ul>
+      <div class="conceitos" style="margin-top:22px;">
+        <span class="conceito"><em>sujeito-fluxo</em></span>
+        <span class="conceito"><em>Transitoriedade Institucional Permanente</em></span>
+        <span class="conceito"><em>punição ambiental extrajurídica</em></span>
+        <span class="conceito"><em>capital de conformidade institucional</em></span>
+        <span class="conceito"><em>líder de forja coletiva</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="verbete" id="registro">
+    <div class="num"><b>06</b>Registros</div>
+    <div>
+      <h2>Contato e identificadores</h2>
+      <div class="registros">
+        <div class="registro">
+          <span class="k">E-mail institucional</span>
+          <span class="v"><a href="mailto:jefsilva@estudante.ufscar.br">jefsilva@estudante.ufscar.br</a></span>
+        </div>
+        <div class="registro">
+          <span class="k">ORCID</span>
+          <span class="v"><a href="https://orcid.org/0009-0004-1589-9888" target="_blank" rel="noopener">0009-0004-1589-9888</a></span>
+        </div>
+        <div class="registro">
+          <span class="k">Lattes</span>
+          <span class="v"><a href="http://lattes.cnpq.br/6829697063257893" target="_blank" rel="noopener">6829697063257893</a></span>
+        </div>
+        <div class="registro">
+          <span class="k">Instituição</span>
+          <span class="v">SAP-SP · CDP I Guarulhos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Dossiê atualizado em 2026 · Guarulhos, São Paulo, Brasil
+</footer>
+
+<script>
+  const itens = document.querySelectorAll('.verbete');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visivel');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    itens.forEach(i => obs.observe(i));
+  } else {
+    itens.forEach(i => i.classList.add('visivel'));
+  }
+</script>
+
+</body>
+</html>
